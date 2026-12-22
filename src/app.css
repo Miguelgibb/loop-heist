@@ -1,0 +1,9 @@
+@font-face{font-family:"Bowlby One";src:url(fonts/bowlby-one.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Jost;src:url(fonts/jost-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Jost;src:url(fonts/jost-600.woff2) format("woff2");font-weight:600}
+:root{--t:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--b:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+html,body{position:fixed;inset:0;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+#app{padding-top:calc(8px + var(--t));padding-bottom:calc(10px + var(--b))}
+#words,#bill{padding-bottom:calc(16px + var(--b))}
+#face{padding-top:var(--t)}
+#cut{top:calc(10px + var(--t))}

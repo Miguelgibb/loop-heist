@@ -1,0 +1,21 @@
+// Turns src/index.html (the same page as the web version) into www/, which both apps ship.
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from 'node:fs';
+import { build } from 'esbuild';
+rmSync('www', { recursive: true, force: true });
+mkdirSync('www/fonts', { recursive: true });
+const one = (s, a, b) => { if (s.split(a).length !== 2) throw new Error('Expected exactly one: ' + a); return s.replace(a, () => b); };
+let html = readFileSync('src/index.html', 'utf8');
+const script = html.match(/<script>([\s\S]*?)<\/script>/);
+const fonts = html.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>\n?/);
+html = one(html, script[0], '<script src="native.js"></script>');
+html = one(html, fonts[0], '');
+html = one(html, 'width=device-width,initial-scale=1', 'width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover');
+html = one(html, '</head>', '<link rel="stylesheet" href="app.css">\n</head>');
+if (/https?:\/\/(?!www\.w3\.org)/.test(html + script[1])) throw new Error('The app must not load anything from the internet');
+writeFileSync('www/index.html', html);
+writeFileSync('www/game.js', script[1]);
+copyFileSync('src/app.css', 'www/app.css');
+copyFileSync('node_modules/@fontsource/bowlby-one/files/bowlby-one-latin-400-normal.woff2', 'www/fonts/bowlby-one.woff2');
+for (const w of [500, 600]) copyFileSync(`node_modules/@fontsource/jost/files/jost-latin-${w}-normal.woff2`, `www/fonts/jost-${w}.woff2`);
+await build({ entryPoints: ['src/native.js'], bundle: true, format: 'iife', target: 'es2020', outfile: 'www/native.js', logLevel: 'error' });
+console.log('www ready');

@@ -1,0 +1,28 @@
+{
+  "name": "loop-heist",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Loop Heist, a time-loop caper for iPhone and Android",
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/preferences": "^9.0.3",
+    "@capacitor/share": "^9.0.3",
+    "@fontsource/bowlby-one": "^5.3.1",
+    "@fontsource/jost": "^5.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "esbuild": "^0.28.2"
+  },
+  "scripts": {
+    "build": "node build.mjs && cap sync",
+    "android:test": "npm run build && cd android && ./gradlew assembleDebug",
+    "android:store": "npm run build && cd android && ./gradlew bundleRelease",
+    "ios": "npm run build && cap open ios"
+  }
+}
