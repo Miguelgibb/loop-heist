@@ -4,7 +4,7 @@ The phone app version of Loop Heist, for iPhone and Android. The game is one web
 
 ## Try it on an Android phone
 
-1. Send `loop-heist-1.1-test.apk` to the phone and open it.
+1. Send `loop-heist-1.2-test.apk` to the phone and open it.
 2. Android asks to allow installs from that app (your browser or Files). Allow it, then tap Install.
 
 This is a test build. It can't be uploaded to Google Play. Uninstall it before installing the Play version, because the two are signed differently.
